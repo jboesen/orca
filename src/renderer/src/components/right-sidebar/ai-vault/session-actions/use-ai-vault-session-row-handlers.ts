@@ -67,3 +67,13 @@ export function useAiVaultSessionRowHandlers({
   const onRequestDelete = useLatestHandler((session: AiVaultSession) => void requestDelete(session))
   return { ...staticRowHandlers, onJumpToOriginalPane, onCopyResume, onRequestDelete }
 }
+
+export function dismissBeforeOpening(dismiss?: () => void) {
+  return <Args extends unknown[], Result>(action: (...args: Args) => Result) =>
+    dismiss
+      ? (...args: Args) => {
+          dismiss()
+          return action(...args)
+        }
+      : action
+}

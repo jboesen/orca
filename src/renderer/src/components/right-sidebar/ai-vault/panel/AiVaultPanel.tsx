@@ -19,7 +19,10 @@ import {
 } from '../scope/ai-vault-session-projects'
 import { useAiVaultSessionLaunchActions } from '../session-actions/ai-vault-session-launch-actions'
 import { useAiVaultOriginalPaneActions } from '../session-actions/ai-vault-original-pane-actions'
-import { useAiVaultSessionRowHandlers } from '../session-actions/use-ai-vault-session-row-handlers'
+import {
+  dismissBeforeOpening,
+  useAiVaultSessionRowHandlers
+} from '../session-actions/use-ai-vault-session-row-handlers'
 import { useTranslate } from '@/i18n/use-translate'
 import { AiVaultPanelHeader } from './AiVaultPanelHeader'
 import {
@@ -273,13 +276,11 @@ export default function AiVaultPanel({
     searchInputRef
   })
 
-  const requestDelete = useAiVaultSessionDeleteAction({
-    refresh,
-    onDeleted: search.onDeleted
-  })
+  const requestDelete = useAiVaultSessionDeleteAction({ refresh, onDeleted: search.onDeleted })
+  const openFromPalette = dismissBeforeOpening(palette ? onSessionOpened : undefined)
   const rowHandlers = useAiVaultSessionRowHandlers({
-    jumpToOriginalPane: paneActions.jumpToOriginalPane,
-    onSessionOpened,
+    jumpToOriginalPane: openFromPalette(paneActions.jumpToOriginalPane),
+    onSessionOpened: palette ? undefined : onSessionOpened,
     copyResumeCommand: launchActions.copyResumeCommand,
     requestDelete
   })
@@ -381,13 +382,14 @@ export default function AiVaultPanel({
             onToggleGroup={toggleGroup}
             keyboardRef={keyboardRows ? listKeyboardRef : undefined}
             query={query}
+            palette={palette}
             resumeHere={resumeHere}
-            onJumpToWorktree={paneActions.jumpToWorktree}
-            onResume={launchActions.handleResume}
+            onJumpToWorktree={openFromPalette(paneActions.jumpToWorktree)}
+            onResume={openFromPalette(launchActions.handleResume)}
             getSessionResumeInChat={getSessionResumeInChat}
             onContinueInNewSession={launchActions.handleContinueInNewSession}
-            onResumeInNewChat={launchActions.handleResumeInNewChat}
-            onResumeInNewCli={launchActions.handleResumeInNewCli}
+            onResumeInNewChat={openFromPalette(launchActions.handleResumeInNewChat)}
+            onResumeInNewCli={openFromPalette(launchActions.handleResumeInNewCli)}
             {...rowHandlers}
           />
         )}

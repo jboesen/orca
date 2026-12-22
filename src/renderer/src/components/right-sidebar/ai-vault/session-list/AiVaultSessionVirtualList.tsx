@@ -37,7 +37,7 @@ import { AiVaultVirtualRow, type AiVaultListRow } from './AiVaultVirtualRow'
 import type { AiVaultSearchHit } from '../../../../../../shared/ai-vault/search/ai-vault-search-types'
 import {
   resolveAiVaultSessionRowChatActions,
-  type AiVaultSessionRowChatActions
+  createSessionPicker
 } from '../session-actions/ai-vault-session-chat-action'
 import {
   aiVaultSessionContinuesHere,
@@ -93,6 +93,7 @@ export function AiVaultSessionVirtualList({
   searchHitHostLabels,
   keyboardRef,
   query = '',
+  palette,
   resumeHere
 }: {
   groups: readonly AiVaultSessionListGroup[]
@@ -141,6 +142,7 @@ export function AiVaultSessionVirtualList({
   /** The search text; editing it moves the keyboard selection back to the top match. */
   query?: string
   /** Set in `/resume`: picking a row resumes it in that chat, and rows offer no other action. */
+  palette?: boolean
   resumeHere?: AiVaultResumeHere
 }): React.JSX.Element {
   const t = useTranslate()
@@ -227,6 +229,16 @@ export function AiVaultSessionVirtualList({
   }, [])
 
   const [pick] = useState(createAiVaultResumePicker)
+  const pickAlongside = createSessionPicker(onJumpToOriginalPane, onResume, onResumeInNewChat)
+  const actionsFor = (session: AiVaultSession, resumeInChat = getSessionResumeInChat(session)) =>
+    resolveAiVaultSessionRowChatActions({
+      session,
+      originalPaneTarget: getOriginalPaneTarget(session),
+      structuredSessionOpen: isStructuredSessionOpen(session),
+      resumeState: getSessionResumeState(session),
+      resumeInChat,
+      searchHit: searchHits?.get(session.id)
+    })
   const pickHere = (
     picked: AiVaultSession,
     tabId: string,
@@ -238,16 +250,9 @@ export function AiVaultSessionVirtualList({
       return 'done'
     }
     const resumeInChat = getSessionResumeInChat(session)
-    const actions = resolveAiVaultSessionRowChatActions({
-      session,
-      originalPaneTarget: getOriginalPaneTarget(session),
-      structuredSessionOpen: isStructuredSessionOpen(session),
-      resumeState: getSessionResumeState(session),
-      resumeInChat,
-      searchHit: searchHits?.get(session.id)
-    })
+    const actions = actionsFor(session, resumeInChat)
     const opening = resumeHere.alongside
-      ? pickAlongside(session, actions, resumeHere)
+      ? pickAlongside(session, actions, resumeHere.dismiss)
       : resumeAiVaultSessionHere({
           session,
           here: resumeHere,
@@ -262,27 +267,16 @@ export function AiVaultSessionVirtualList({
       resumeInChat.waitForHost?.()
     return waitingForHost ? { waitingForHost } : opening
   }
-  // Reuse the row actions so alongside picks keep their normal ownership checks.
-  const pickAlongside = (
-    session: AiVaultSession,
-    actions: AiVaultSessionRowChatActions,
-    here: AiVaultResumeHere
-  ): 'done' | 'preview' => {
-    if (actions.canJumpToOriginalPane) {
-      onJumpToOriginalPane(session)
-    } else if (session.structuredSession && actions.resumeWorktreeId) {
-      onResume(session, actions.resumeWorktreeId)
-    } else if (actions.resumeInNewChatWorkspaceId) {
-      onResumeInNewChat(session, actions.resumeInNewChatWorkspaceId)
-    } else {
-      return 'preview'
-    }
-    here.dismiss()
-    return 'done'
-  }
-
   const attemptPick = useLatestHandler(pickHere)
   const pickOrPreview = (session: AiVaultSession, preview: (afterWait: boolean) => void): void => {
+    if (palette) {
+      if (stale) {
+        return
+      }
+      if (pickAlongside(session, actionsFor(session), undefined, true) === 'done') {
+        return
+      }
+    }
     if (!resumeHere) {
       return preview(false)
     }
@@ -415,7 +409,7 @@ export function AiVaultSessionVirtualList({
                   onRequestDelete={onRequestDelete}
                   selected={keyboardRef ? virtualRow.index === selectedIndex : undefined}
                   onSelect={keyboardRef ? selectRow : undefined}
-                  onPickSession={resumeHere ? pickSession : undefined}
+                  onPickSession={resumeHere || palette ? pickSession : undefined}
                 />
               )
             })}

@@ -46,3 +46,30 @@ export function resolveAiVaultSessionRowChatActions(args: {
     resumeInNewCliWorktreeId: searchResumeAllowed ? targets.resumeInNewCliWorktreeId : null
   }
 }
+
+export function createSessionPicker(
+  jump: (session: AiVaultSession) => void,
+  resume: (session: AiVaultSession, worktreeId: string) => void,
+  resumeInChat: (session: AiVaultSession, worktreeId: string) => void
+) {
+  return (
+    session: AiVaultSession,
+    actions: AiVaultSessionRowChatActions,
+    dismiss?: () => void,
+    allowTerminal = false
+  ): 'done' | 'preview' => {
+    if (actions.canJumpToOriginalPane) {
+      jump(session)
+    } else if (session.structuredSession && actions.resumeWorktreeId) {
+      resume(session, actions.resumeWorktreeId)
+    } else if (actions.resumeInNewChatWorkspaceId) {
+      resumeInChat(session, actions.resumeInNewChatWorkspaceId)
+    } else if (allowTerminal && actions.resumeWorktreeId) {
+      resume(session, actions.resumeWorktreeId)
+    } else {
+      return 'preview'
+    }
+    dismiss?.()
+    return 'done'
+  }
+}
