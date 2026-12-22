@@ -8,6 +8,7 @@ import {
 import type { Worktree } from '../../../../../../shared/worktree/types'
 import {
   buildWorktreeComparator,
+  rankWorktreesForSort,
   sortWorktreesSmart
 } from '../../../../../../shared/sidebar-list/sorting/smart-sort'
 import './visible-worktree-activity-inputs'
@@ -111,6 +112,23 @@ function computeUnmountedVisibleWorktrees(projectWindowScope?: ProjectWindowScop
       state.migrationUnsupportedByPtyId,
       state.terminalLayoutsByTabId
     ).map(getWorktreeHostIdentity)
+  } else if (state.sortBy === 'relevance') {
+    sortedKeys = rankWorktreesForSort({
+      worktrees: [...allWorktrees],
+      sortBy: 'relevance',
+      latched: false,
+      repoMap,
+      now: Date.now(),
+      sources: {
+        tabsByWorktree: state.tabsByWorktree,
+        agentStatusByPaneKey: state.agentStatusByPaneKey,
+        runtimePaneTitlesByTabId: state.runtimePaneTitlesByTabId,
+        ptyIdsByTabId: state.ptyIdsByTabId,
+        migrationUnsupportedByPtyId: state.migrationUnsupportedByPtyId,
+        terminalLayoutsByTabId: state.terminalLayoutsByTabId,
+        worktreeLineageById: state.worktreeLineageById
+      }
+    }).sorted.map(getWorktreeHostIdentity)
   } else {
     // Non-smart comparators ignore attention; the required argument protects smart-mode callers.
     const sorted = [...allWorktrees].sort(

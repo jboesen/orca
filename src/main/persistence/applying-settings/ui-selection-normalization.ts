@@ -54,6 +54,7 @@ export function normalizeNotificationsMutedByWorktree(value: unknown): Record<st
 export function normalizeSortBy(sortBy: unknown): PersistedState['ui']['sortBy'] {
   if (
     sortBy === 'smart' ||
+    sortBy === 'relevance' ||
     sortBy === 'recent' ||
     sortBy === 'repo' ||
     sortBy === 'name' ||

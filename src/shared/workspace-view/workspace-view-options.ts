@@ -30,6 +30,11 @@ export const WORKSPACE_SORT_BY_CHOICES = [
     label: 'Agent Activity',
     description: 'Agents that need attention, then most recent activity.'
   },
+  {
+    id: 'relevance',
+    label: 'Relevance',
+    description: 'Critical tickets and open PRs first, questions last.'
+  },
   { id: 'recent', label: 'Recent' },
   { id: 'repo', label: 'Project' },
   {

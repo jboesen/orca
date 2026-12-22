@@ -1139,6 +1139,7 @@
       "project": "Project",
       "name": "Name",
       "agentActivitySort": "Agent Activity",
+      "relevanceSort": "Relevance",
       "recent": "Recent",
       "manual": "Manual",
       "agentActivitySortDescription": "Agents that need attention, then most recent activity.",

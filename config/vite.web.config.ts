@@ -5,6 +5,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { createKatexWoff2OnlyPlugin } from './build-plugins/katex-woff2-only.ts'
+import { createPixelIconsPlugin } from './build-plugins/pixel-icons.ts'
 import { createMinifyLocaleJsonPlugin } from './build-plugins/minify-locale-json.ts'
 import { createPdfjsViewerAssetsPlugin } from './build-plugins/pdfjs-viewer-assets.ts'
 import { createInlinedWasmAssetsPlugin } from './build-plugins/inlined-wasm-assets.ts'
@@ -32,6 +33,7 @@ export default defineConfig({
     createDarkBuildMarkerPlugin(),
     react(reactPluginOptions()),
     tailwindcss(),
+    createPixelIconsPlugin(),
     createKatexWoff2OnlyPlugin(),
     createMinifyLocaleJsonPlugin(),
     createPdfjsViewerAssetsPlugin(),

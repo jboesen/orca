@@ -5,6 +5,7 @@ import { cn } from '@/lib/class-names'
 function SplitRightIcon(): JSX.Element {
   return (
     <svg
+      data-pixel-icon=""
       viewBox="0 0 16 16"
       width={12}
       height={12}
@@ -22,6 +23,7 @@ function SplitRightIcon(): JSX.Element {
 function SplitDownIcon(): JSX.Element {
   return (
     <svg
+      data-pixel-icon=""
       viewBox="0 0 16 16"
       width={12}
       height={12}

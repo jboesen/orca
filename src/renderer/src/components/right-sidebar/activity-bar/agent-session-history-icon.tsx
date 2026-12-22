@@ -9,6 +9,7 @@ export function AgentSessionHistoryIcon({
 }): React.JSX.Element {
   return (
     <svg
+      data-pixel-icon=""
       width={size}
       height={size}
       viewBox="0 0 24 24"

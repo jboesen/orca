@@ -5,7 +5,13 @@ export const AGENT_CURSOR_GLYPH_PATH =
 
 export function AgentCursorGlyph({ className }: { className?: string }): React.JSX.Element {
   return (
-    <svg viewBox="0 0 22 24" className={className} aria-hidden="true" focusable="false">
+    <svg
+      data-pixel-icon=""
+      viewBox="0 0 22 24"
+      className={className}
+      aria-hidden="true"
+      focusable="false"
+    >
       <path
         d={AGENT_CURSOR_GLYPH_PATH}
         className="fill-foreground stroke-background"

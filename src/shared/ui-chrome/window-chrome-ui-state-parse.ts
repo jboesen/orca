@@ -71,6 +71,7 @@ function parseGroupBy(value: unknown): PersistedUIState['groupBy'] | undefined {
 function parseSortBy(value: unknown): PersistedUIState['sortBy'] | undefined {
   return value === 'name' ||
     value === 'smart' ||
+    value === 'relevance' ||
     value === 'recent' ||
     value === 'repo' ||
     value === 'manual'

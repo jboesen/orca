@@ -1,3 +1,4 @@
+import { SessionPalette } from './sessions/SessionPalette'
 import { useEffect, useMemo, useState } from 'react'
 import { useAppStore } from '@/store/index'
 import { createWorktreePaletteRequestGuard } from '@/lib/workspace/search/worktrees/worktree-palette-create-action'
@@ -8,18 +9,22 @@ import { useResultsReadyAfterOpeningPaint } from './state/use-results-ready-afte
 
 export default function WorktreeJumpPalette(): React.JSX.Element | null {
   const visible = useAppStore((state) => state.activeModal === 'worktree-palette')
+  const sessionsOnly = useAppStore((state) => state.modalData.sessionsOnly === true)
   const [lingering, setLingering] = useState(visible)
   useEffect(() => {
     if (visible) {
-      setLingering(true)
+      setLingering(!sessionsOnly)
       return
     }
     const timer = window.setTimeout(() => setLingering(false), PALETTE_CLOSE_LINGER_MS)
     return () => window.clearTimeout(timer)
-  }, [visible])
+  }, [visible, sessionsOnly])
   // Reopening must invalidate a pending create lookup from the previous content mount.
   const createLookupGuard = useMemo(() => createWorktreePaletteRequestGuard(), [])
 
+  if (sessionsOnly) {
+    return visible ? <SessionPalette /> : null
+  }
   if (!visible && !lingering) {
     return null
   }

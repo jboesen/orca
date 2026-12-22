@@ -1,0 +1,11 @@
+svg[data-pixel-icon] {
+  shape-rendering: crispEdges;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  stroke-miterlimit: 2;
+}
+
+svg[data-pixel-icon] rect {
+  rx: 0;
+  ry: 0;
+}

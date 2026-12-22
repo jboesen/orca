@@ -1,5 +1,6 @@
 import { DndContext } from '@dnd-kit/core'
 import { defineFixture } from '../../../../component-fixtures/component-fixture'
+import { makeFolderWorkspace } from '@/store/folder-workspaces/folder-workspace.test-fixture'
 import { stubBots, stubServerBots } from '../../../../component-fixtures/fixture-bots'
 import { publishBots, readBots, setBotHostListing } from '@/lib/bot-catalog-snapshot'
 import type { Bot } from '../../../../../../shared/bot-types'
@@ -13,31 +14,29 @@ import { NativeChatMessageList } from '../../NativeChatMessageList'
 import type { NativeChatLiveSession } from '../../session/terminal/read/native-chat-live-session-contract'
 import { NativeChatPaneHeader } from './NativeChatPaneHeader'
 
-export const splitShortcut = defineFixture({
+export const actions = defineFixture({
   width: 420,
+  store: { folderWorkspaces: [makeFolderWorkspace({ id: 'fixture-workspace' })] },
+  setup: () => stubBots([]),
   render: () => (
     <div className="relative bg-background p-6 pb-20">
       <NativeChatPaneHeader
         tabId="fixture-chat"
-        worktreeId="fixture-workspace"
+        worktreeId="folder:fixture-workspace"
         groupId="fixture-group"
-        nativeChat={{ sessionId: 'fixture-session', agent: undefined }}
+        nativeChat={{ sessionId: 'fixture-session', agent: 'codex' }}
+        handOff={{ open: noop, disabled: false }}
         focused
         colorScheme={undefined}
       />
     </div>
-  ),
-  interact: (frame) => {
-    frame.querySelector<HTMLButtonElement>('button[aria-label="Split Chat Right"]')?.focus()
-  }
+  )
 })
 
-export const settings = defineFixture({
-  ...splitShortcut,
+export const splitShortcut = defineFixture({
+  ...actions,
   interact: (frame) => {
-    frame
-      .querySelector<HTMLButtonElement>('button[aria-label="Chat settings"]')
-      ?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
+    frame.querySelector<HTMLButtonElement>('button[aria-label="Split Right"]')?.focus()
   }
 })
 

@@ -1,3 +1,4 @@
+import { NativeChatModelShortcuts } from './NativeChatModelShortcuts'
 import { memo, useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent } from '@/components/ui/popover'
@@ -216,8 +217,10 @@ function SessionOptionPopover(props: {
     props.onAction(descriptor)
   }
 
+  const keys = { trigger: focusReturn.triggerRef, model, options, pendingIds, onSet: set }
   return (
     <Popover open={open} onOpenChange={(next) => setOpen(next && canOpen)}>
+      {harnessSwitch && !open && <NativeChatModelShortcuts {...keys} control={harnessSwitch} />}
       <NativeChatSessionOptionPickerTrigger
         agentIcon={shownAgent}
         modelLabel={modelLabel}

@@ -18,6 +18,7 @@ import { createMainLocaleSubsetPlugin } from './config/build-plugins/main-locale
 import { createMainEnglishSourceGuardPlugin } from './config/build-plugins/main-english-source-guard'
 import { createSucraseUnusedTransformersPlugin } from './config/build-plugins/sucrase-unused-transformers'
 import { createKatexWoff2OnlyPlugin } from './config/build-plugins/katex-woff2-only'
+import { createPixelIconsPlugin } from './config/build-plugins/pixel-icons'
 import { createMinifyLocaleJsonPlugin } from './config/build-plugins/minify-locale-json'
 import { createPdfjsViewerAssetsPlugin } from './config/build-plugins/pdfjs-viewer-assets'
 import { createInlinedWasmAssetsPlugin } from './config/build-plugins/inlined-wasm-assets'
@@ -272,6 +273,7 @@ export const electronViteConfig: UserConfig = {
     plugins: [
       react(reactPluginOptions()),
       tailwindcss(),
+      createPixelIconsPlugin(),
       createKatexWoff2OnlyPlugin(),
       createMinifyLocaleJsonPlugin(),
       createPdfjsViewerAssetsPlugin(),

@@ -15,27 +15,15 @@
   text-decoration-color: color-mix(in srgb, currentColor 60%, transparent);
 }
 
-/* Backticks pad the pill in their full mono cell, so revealing them moves nothing. */
 .nc-md-code {
-  border-block: 1px solid var(--chat-inline-code-border-color);
-  background: var(--chat-inline-code-surface);
-  padding-block: 0.0625rem;
-  color: var(--chat-inline-code-foreground, var(--chat-code-foreground));
+  color: light-dark(#00685f, #82dece);
+  font-weight: 550;
   font-family: var(--font-mono);
-  font-size: var(--chat-inline-code-ratio, 0.8571428571em);
+  font-size: 0.9230769231em;
 }
 
-.nc-md-code-open {
-  border-inline-start: 1px solid var(--chat-inline-code-border-color);
-  border-start-start-radius: var(--radius-sm, 0.375rem);
-  border-end-start-radius: var(--radius-sm, 0.375rem);
-  color: transparent;
-}
-
+.nc-md-code-open,
 .nc-md-code-close {
-  border-inline-end: 1px solid var(--chat-inline-code-border-color);
-  border-start-end-radius: var(--radius-sm, 0.375rem);
-  border-end-end-radius: var(--radius-sm, 0.375rem);
   color: transparent;
 }
 

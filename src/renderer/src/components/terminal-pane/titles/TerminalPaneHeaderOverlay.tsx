@@ -3,7 +3,8 @@ import { useAppStore } from '@/store'
 import type { PaneTitleOverlayRect } from './pane-title-overlay-rects'
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import type { CSSProperties, RefObject } from 'react'
-import { MessageSquarePlus, SquareSplitVertical, SquareTerminal, X } from 'lucide-react'
+import { X } from 'lucide-react'
+import { PaneTitleIcon } from '@/components/icons/PaneTitleIcon'
 import type { ManagedPane } from '@/lib/pane-manager/pane-manager-types'
 import type { PaneManager } from '@/lib/pane-manager/pane-manager'
 import { Button } from '@/components/ui/button'
@@ -18,7 +19,6 @@ import type { PtyTransport } from '../pty-transport/pty-transport-types'
 import { TerminalPaneHeaderDropSurface } from '../input/file-drop/TerminalPaneHeaderDropSurface'
 import { TerminalPaneResumeInChatButton } from '../chat/TerminalPaneResumeInChatButton'
 import { makePaneKey } from '../../../../../shared/workspace-layout/stable-pane-id'
-import { NativeChatSettingsButton } from '../../native-chat/appearance/NativeChatSettingsButton'
 import { PaneHeaderTitle } from './PaneHeaderTitle'
 import { usePaneHeaderTabSources } from './use-pane-header-title'
 import {
@@ -252,7 +252,7 @@ export default function TerminalPaneHeaderOverlay({
             </div>
             {/* Actions belong to the active tab; visible inactive groups show titles only. */}
             {showAlwaysOnHeaders ? (
-              <div className="pane-title-actions flex shrink-0 items-center">
+              <div className="pane-title-actions flex shrink-0 items-center gap-1">
                 {canContinueAgentSessionInNewSession && isActivePane ? (
                   <Tooltip>
                     <TooltipTrigger asChild>
@@ -269,7 +269,7 @@ export default function TerminalPaneHeaderOverlay({
                           onContinueAgentSessionInNewSession?.(pane)
                         }}
                       >
-                        <MessageSquarePlus className="size-3" />
+                        <PaneTitleIcon name="handOff" />
                       </Button>
                     </TooltipTrigger>
                     <TooltipContent side="bottom" sideOffset={4}>
@@ -296,7 +296,7 @@ export default function TerminalPaneHeaderOverlay({
                           onShowTerminal?.()
                         }}
                       >
-                        <SquareTerminal className="size-3" />
+                        <PaneTitleIcon name="terminal" />
                       </Button>
                     </TooltipTrigger>
                     <TooltipContent side="bottom" sideOffset={4}>
@@ -326,7 +326,7 @@ export default function TerminalPaneHeaderOverlay({
                           onSplitPane(pane, 'vertical')
                         }}
                       >
-                        <SquareSplitVertical className="size-3" />
+                        <PaneTitleIcon name="splitRight" />
                       </Button>
                     </TooltipTrigger>
                     <TooltipContent side="bottom" sideOffset={4}>
@@ -380,7 +380,6 @@ export default function TerminalPaneHeaderOverlay({
                     </TooltipContent>
                   </Tooltip>
                 ) : null}
-                {canShowTerminal && isActivePane ? <NativeChatSettingsButton /> : null}
               </div>
             ) : null}
           </>

@@ -214,7 +214,7 @@ export function registerSettingsAndSidebarIpcBridge(unsubs: (() => void)[]): voi
         }
         return
       }
-      store.openModal('worktree-palette')
+      store.openModal('worktree-palette', { sessionsOnly: true })
     })
   )
 

@@ -651,8 +651,8 @@
 .pane-title-bar[data-chromeless] .pane-title-split-trigger,
 .pane-title-bar[data-chromeless] .pane-title-close {
   position: relative;
-  width: 18px;
-  min-width: 18px;
+  width: 24px;
+  min-width: 24px;
   height: var(--orca-pane-title-height);
   padding: 0;
 }
@@ -667,15 +667,9 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 23px;
-  height: 23px;
-  background: radial-gradient(
-    circle,
-    var(--orca-pane-title-bg, var(--background)) 0 44%,
-    color-mix(in srgb, var(--orca-pane-title-bg, var(--background)) 74%, transparent) 62%,
-    transparent 100%
-  );
-  border-radius: 9999px;
+  width: 16px;
+  height: 16px;
+  background: var(--orca-pane-title-bg, var(--background));
   transform: translate(-50%, -50%);
 }
 
@@ -703,7 +697,7 @@
 
 .pane-title-bar[data-chromeless] .pane-title-split-trigger svg,
 .pane-title-bar[data-chromeless] .pane-title-close svg {
-  /* Why: chromeless controls overlap row-one terminal text; the rounded backing
+  /* Why: chromeless controls overlap row-one terminal text; the square backing
      clears text inside open glyphs without adding one shared toolbar fill. */
   position: relative;
   stroke-width: 2.75px;

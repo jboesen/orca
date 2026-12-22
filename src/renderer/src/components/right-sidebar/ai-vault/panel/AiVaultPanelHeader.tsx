@@ -1,3 +1,4 @@
+import { CommandInput } from '@/components/ui/command'
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import type { KeyboardEvent, ReactNode, Ref } from 'react'
 import { LoaderCircle, RefreshCw, Search, X } from 'lucide-react'
@@ -14,6 +15,7 @@ import type { AiVaultHostScopeOption } from '../scope/ai-vault-host-scope'
 import type { AiVaultSessionLimit } from '../session-list/ai-vault-session-limit'
 
 type AiVaultPanelHeaderProps = {
+  palette?: boolean
   searching?: boolean
   query: string
   loading: boolean
@@ -46,6 +48,7 @@ type AiVaultPanelHeaderProps = {
 }
 
 export function AiVaultPanelHeader({
+  palette,
   query,
   searching = false,
   loading,
@@ -75,6 +78,17 @@ export function AiVaultPanelHeader({
   onRefresh
 }: AiVaultPanelHeaderProps): React.JSX.Element {
   const t = useTranslate()
+  if (palette) {
+    return (
+      <CommandInput
+        ref={searchInputRef}
+        value={query}
+        onValueChange={onQueryChange}
+        placeholder="Search all local sessions"
+        onKeyDown={onSearchKeyDown}
+      />
+    )
+  }
   return (
     <div className="shrink-0 border-b border-sidebar-border px-2.5 py-2">
       <div className="flex items-center gap-1.5">

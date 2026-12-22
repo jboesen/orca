@@ -63,6 +63,7 @@ import {
 export default function AiVaultPanel({
   ref,
   workspace,
+  palette = false,
   initialQuery = '',
   initialAgents,
   headerAction,
@@ -110,8 +111,12 @@ export default function AiVaultPanel({
     setAllAgentsEnabled,
     resetViewOptions
   } = usePersistedAiVaultViewOptions(initialAgents)
-  const { executionHostScope, onExecutionHostScopeChange, hostScopeOptions } =
-    useAiVaultPanelHostScope(activeWorktreeId ?? null, resumeTargetState)
+  const {
+    executionHostScope: selectedHost,
+    onExecutionHostScopeChange,
+    hostScopeOptions
+  } = useAiVaultPanelHostScope(activeWorktreeId ?? null, resumeTargetState)
+  const executionHostScope = palette ? 'local' : selectedHost
   useAiVaultResumeCatalogs(executionHostScope)
   const activeWorktreePath = activeWorktree?.path ?? null
   // Why: AI Vault ownership is cwd-based, so we must consider live worktrees across all repos.
@@ -132,14 +137,20 @@ export default function AiVaultPanel({
     [activeRepo, activeWorktree, allWorktrees, projectHostSetupProjection, repos]
   )
   const activeProjectKey = projectScopeContext.activeProjectKey
-  const { scope, preferredScope, handleScopeChange, collapsedGroups, toggleGroup } =
-    useAiVaultPanelScope({
-      activeProjectKey,
-      activeWorktreePath,
-      local: workspace !== undefined
-    })
-  const [query, setQuery, querySubmitted] = useAiVaultPanelQuery(initialQuery, {
+  const {
+    scope: selectedScope,
     preferredScope,
+    handleScopeChange,
+    collapsedGroups,
+    toggleGroup
+  } = useAiVaultPanelScope({
+    activeProjectKey,
+    activeWorktreePath,
+    local: palette || workspace !== undefined
+  })
+  const scope = palette ? 'all' : selectedScope
+  const [query, setQuery, querySubmitted] = useAiVaultPanelQuery(initialQuery, {
+    preferredScope: palette ? 'all' : preferredScope,
     activeWorktreeId,
     activeProjectKey
   })
@@ -278,6 +289,7 @@ export default function AiVaultPanel({
       {...aiVaultPanelKeyboardRootProps(keyboardRows ? listKeyboardRef : undefined)}
     >
       <AiVaultPanelHeader
+        palette={palette}
         query={query}
         searching={searching}
         loading={searching ? search.loading : loading}

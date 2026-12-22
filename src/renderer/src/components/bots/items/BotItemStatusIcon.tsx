@@ -37,6 +37,7 @@ export function BotItemStatusIcon({
       return (
         // Waiting's ring, yellow, with its right half filled.
         <svg
+          data-pixel-icon=""
           aria-hidden
           viewBox="0 0 24 24"
           fill="none"
@@ -52,6 +53,7 @@ export function BotItemStatusIcon({
       return (
         // Lucide's ring at the same 10 px and 2 px stroke as Done and Canceled.
         <svg
+          data-pixel-icon=""
           aria-hidden
           viewBox="0 0 24 24"
           fill="none"

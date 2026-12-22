@@ -9,8 +9,11 @@ import {
   buildWorkspaceRowComparator,
   compareRecentActivityWithCreateGrace,
   recentActivityWithCreateGrace,
+  type RelevanceFlags,
   type WorkspaceSortBy as SortBy
 } from '../../workspace-view/workspace-row-sort'
+import type { WorktreeLineage } from '../../worktree/lineage-types'
+import { relevanceFlagsFor } from './relevance-flags'
 import { compareCodePoints, compareSidebarText } from './text-order'
 import { getWorktreeHostIdentity } from '../../worktree/host-qualified-identity'
 import {
@@ -110,10 +113,12 @@ function worktreeSortReads(
 function buildStampComparator(
   sortBy: SortBy,
   repoMap: Map<string, Pick<Repo, 'displayName'>>,
-  labels: WorktreeSortLabels | undefined
+  labels: WorktreeSortLabels | undefined,
+  relevanceFlags?: ReadonlyMap<string, RelevanceFlags>
 ): (a: Worktree, b: Worktree) => number {
   return buildWorkspaceRowComparator<Worktree>(sortBy, {
     ...worktreeSortReads(repoMap, labels),
+    relevance: relevanceFlags ? (worktree) => relevanceFlags.get(worktree.id)! : undefined,
     recentActivity: recentStamp,
     compareRecent: compareRecentStamps,
     compareSmart: compareSmartStamps
@@ -135,14 +140,16 @@ export function buildWorktreeComparator(
   repoMap: Map<string, Pick<Repo, 'displayName'>>,
   now: number,
   attentionByWorktree: Map<string, WorktreeAttention>,
-  labels?: WorktreeSortLabels
+  labels?: WorktreeSortLabels,
+  relevanceFlags?: ReadonlyMap<string, RelevanceFlags>
 ): (a: Worktree, b: Worktree) => number {
   // Switch point: Recent and Smart read the owning host's stamps, with no clock.
   if (ORCA_SIDEBAR_INPUTS_IS_MAIN) {
-    return buildStampComparator(sortBy, repoMap, labels)
+    return buildStampComparator(sortBy, repoMap, labels, relevanceFlags)
   }
   return buildWorkspaceRowComparator<Worktree>(sortBy, {
     ...worktreeSortReads(repoMap, labels),
+    relevance: relevanceFlags ? (worktree) => relevanceFlags.get(worktree.id)! : undefined,
     recentActivity: (worktree) => effectiveRecentActivity(worktree, now),
     compareRecent: (a, b) =>
       compareRecentActivityWithCreateGrace(
@@ -220,6 +227,8 @@ export type SmartSortSources = {
   ptyIdsByTabId: Record<string, string[]>
   migrationUnsupportedByPtyId?: Record<string, MigrationUnsupportedPtyEntry>
   terminalLayoutsByTabId?: Record<string, TerminalLayoutSnapshot>
+  /** Relevance rolls attention and PRs up to lineage parents. */
+  worktreeLineageById?: Readonly<Record<string, WorktreeLineage>>
 }
 
 /** For stamp-sorted callers: the stamps need no live terminal or agent sources. */
@@ -267,7 +276,8 @@ export function rankWorktreesForSort<W extends Worktree>(args: {
   const { worktrees, sortBy, now, sources } = args
   // Switch point: stamps need no cold phase, latch or attention map.
   if (ORCA_SIDEBAR_INPUTS_IS_MAIN) {
-    worktrees.sort(buildStampComparator(sortBy, args.repoMap, undefined))
+    const flags = relevanceFlagsFor(sortBy, worktrees, (w) => w.smartTier === 'needs-you', sources)
+    worktrees.sort(buildStampComparator(sortBy, args.repoMap, undefined, flags))
     return { sorted: worktrees, detectedLiveSmartSignal: false }
   }
   let detectedLiveSmartSignal = false
@@ -304,9 +314,17 @@ export function rankWorktreesForSort<W extends Worktree>(args: {
 
   // Why precompute: hot sort — build the sparse attention map once so the O(N log N) comparator does O(1) lookups; absent entries default to IDLE.
   const attentionByWorktree =
-    sortBy === 'smart'
+    sortBy === 'smart' || sortBy === 'relevance'
       ? buildSparseAttentionByWorktree(worktrees, sources, now)
       : EMPTY_ATTENTION_MAP
-  worktrees.sort(buildWorktreeComparator(sortBy, args.repoMap, now, attentionByWorktree, undefined))
+  const flags = relevanceFlagsFor(
+    sortBy,
+    worktrees,
+    (w) => attentionByWorktree.get(w.id)?.cls === 1,
+    sources
+  )
+  worktrees.sort(
+    buildWorktreeComparator(sortBy, args.repoMap, now, attentionByWorktree, undefined, flags)
+  )
   return { sorted: worktrees, detectedLiveSmartSignal }
 }

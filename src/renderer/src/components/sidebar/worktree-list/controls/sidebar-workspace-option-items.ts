@@ -65,6 +65,7 @@ export const SORT_OPTIONS = localizeChoices<ChoiceId<typeof WORKSPACE_SORT_BY_CH
     name: () => translate('auto.components.sidebar.SidebarWorkspaceOptionsMenu.3728165cdd', 'Name'),
     smart: () =>
       translate('auto.components.sidebar.SidebarWorkspaceOptionsMenu.503462f2b4', 'Agent Activity'),
+    relevance: () => 'Relevance',
     recent: recentLabel,
     repo: projectLabel,
     manual: manualLabel
@@ -75,6 +76,7 @@ export const SORT_OPTIONS = localizeChoices<ChoiceId<typeof WORKSPACE_SORT_BY_CH
         'auto.components.sidebar.SidebarWorkspaceOptionsMenu.b759bb87ee',
         'Agents that need attention, then most recent activity.'
       ),
+    relevance: () => 'Critical tickets and open PRs first, questions last.',
     manual: () =>
       translate(
         'auto.components.sidebar.SidebarWorkspaceOptionsMenu.7153d07485',

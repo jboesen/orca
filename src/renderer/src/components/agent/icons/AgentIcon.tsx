@@ -14,6 +14,7 @@ import {
   PiIcon
 } from './agent-icon-glyphs'
 import { AGENT_FAVICON_ASSETS } from './agent-favicon-assets'
+import { PixelGeminiLogo } from './pixel-agent-logos'
 
 export function AgentIcon({
   agent,
@@ -36,6 +37,9 @@ export function AgentIcon({
   }
   if (agent === 'codex') {
     return <OpenAIIcon size={size} className={className} />
+  }
+  if (agent === 'antigravity' || agent === 'gemini') {
+    return <PixelGeminiLogo size={size} className={className} monochrome={monochrome} />
   }
   if (agent === 'droid') {
     return <DroidIcon size={size} className={mutedClass} />

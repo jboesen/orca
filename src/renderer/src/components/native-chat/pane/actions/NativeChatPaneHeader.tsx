@@ -1,5 +1,5 @@
 import { Fragment } from 'react'
-import { MessageSquarePlus, SquareSplitVertical } from 'lucide-react'
+import { PaneTitleIcon } from '@/components/icons/PaneTitleIcon'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -19,7 +19,6 @@ import { LOCAL_EXECUTION_HOST_ID } from '../../../../../../shared/execution-host
 import { isHostedBotChatTab } from '../../../../../../shared/bots/bot-home-tab'
 import { hostlessChatsAreLocal } from '@/lib/workspace/ownership/recorded-workspace-owner'
 import { useBotHomeRuleApplies } from '@/lib/bot-host-status'
-import { NativeChatSettingsButton } from '../../appearance/NativeChatSettingsButton'
 import type { NativeChatStructuredViewProps } from '../../native-chat-view-types'
 import type { NativeChatHandOff } from './use-native-chat-hand-off'
 
@@ -97,7 +96,7 @@ export function NativeChatPaneHeader({
       {homeOf !== null && bot ? (
         <BotHomeBanner bot={bot} note={homeNote} opensPage={sharedHost === null} />
       ) : null}
-      <div className="pane-title-actions ml-auto flex shrink-0 items-center gap-0">
+      <div className="pane-title-actions ml-auto flex shrink-0 items-center gap-1">
         {handOff && focused ? (
           <Tooltip>
             <TooltipTrigger asChild>
@@ -112,7 +111,7 @@ export function NativeChatPaneHeader({
                   handOff.open()
                 }}
               >
-                <MessageSquarePlus className="size-3" />
+                <PaneTitleIcon name="handOff" />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom" sideOffset={4}>
@@ -140,7 +139,7 @@ export function NativeChatPaneHeader({
                 actions.onSplitRight()
               }}
             >
-              <SquareSplitVertical className="size-3" />
+              <PaneTitleIcon name="splitRight" />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="bottom" sideOffset={4}>
@@ -164,7 +163,6 @@ export function NativeChatPaneHeader({
             </span>
           </TooltipContent>
         </Tooltip>
-        <NativeChatSettingsButton />
       </div>
     </div>
   )

@@ -84,6 +84,7 @@ function useSettledSidebarWorktreeSortOrder(args: {
         ptyIdsByTabId: state.ptyIdsByTabId,
         migrationUnsupportedByPtyId: state.migrationUnsupportedByPtyId,
         terminalLayoutsByTabId: state.terminalLayoutsByTabId,
+        worktreeLineageById: state.worktreeLineageById,
         attentionForWorktree: (worktree, now) =>
           state.agentStatusByPaneKey.projection.attention(
             worktree.id,

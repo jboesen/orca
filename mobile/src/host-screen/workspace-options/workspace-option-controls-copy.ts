@@ -31,6 +31,7 @@ export const sortByChoices = (t: Translate) =>
     {
       name: t('hostScreen.workspaceOptionControls.name', 'Name'),
       smart: t('hostScreen.workspaceOptionControls.agentActivitySort', 'Agent Activity'),
+      relevance: t('hostScreen.workspaceOptionControls.relevanceSort', 'Relevance'),
       recent: t('hostScreen.workspaceOptionControls.recent', 'Recent'),
       repo: t('hostScreen.workspaceOptionControls.project', 'Project'),
       manual: t('hostScreen.workspaceOptionControls.manual', 'Manual')

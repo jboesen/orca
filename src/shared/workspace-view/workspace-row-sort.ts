@@ -69,6 +69,32 @@ export type WorkspaceRowSortReader<Row> = {
   manualRank: (row: Row) => number | null
   /** Agent activity: the desktop ranks live agent attention, the phone the desktop's saved order. Ties fall to the label. */
   compareSmart: (a: Row, b: Row) => number
+  /** Relevance flags (critical, attention, PR); absent reads as none, leaving Questions-last then Recent. */
+  relevance?: (row: Row) => RelevanceFlags
+}
+
+export type RelevanceFlags = {
+  critical: boolean
+  /** The row or a descendant has an agent waiting on the user. */
+  needsAttention: boolean
+  /** The row or a descendant has a linked PR/MR. */
+  hasPR: boolean
+}
+
+const NO_RELEVANCE: RelevanceFlags = { critical: false, needsAttention: false, hasPR: false }
+
+export const QUESTIONS_WORKSPACE_LABEL = 'Questions'
+
+export function isCriticalWorkspaceLabel(label: string): boolean {
+  return label.startsWith('\u{1F534}')
+}
+
+/** Critical, then attention, then PR; Questions always last. Ties fall through to Recent. */
+function relevanceRank(label: string, flags: RelevanceFlags): number {
+  if (label === QUESTIONS_WORKSPACE_LABEL) {
+    return 4
+  }
+  return flags.critical ? 0 : flags.needsAttention ? 1 : flags.hasPR ? 2 : 3
 }
 
 function compareDesc(a: number, b: number): number {
@@ -103,6 +129,16 @@ export function buildWorkspaceRowComparator<Row>(
       return compareRecent
         ? (a, b) => compareRecent(a, b) || byLabel(a, b)
         : (a, b) => compareDesc(read.recentActivity(a), read.recentActivity(b)) || byLabel(a, b)
+    }
+    case 'relevance': {
+      const flagsOf = read.relevance ?? ((): RelevanceFlags => NO_RELEVANCE)
+      const compareRecent =
+        read.compareRecent ??
+        ((a: Row, b: Row) => compareDesc(read.recentActivity(a), read.recentActivity(b)))
+      return (a, b) =>
+        relevanceRank(read.label(a), flagsOf(a)) - relevanceRank(read.label(b), flagsOf(b)) ||
+        compareRecent(a, b) ||
+        byLabel(a, b)
     }
     case 'repo':
       return (a, b) => compareText(read.repoLabel(a), read.repoLabel(b)) || byLabel(a, b)

@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { SquareTerminal } from 'lucide-react'
+import { PaneTitleIcon } from '@/components/icons/PaneTitleIcon'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useAppStore } from '@/store'
@@ -104,7 +104,7 @@ export function NativeChatResumeInCliButton({
             }
           }}
         >
-          <SquareTerminal className="size-3" />
+          <PaneTitleIcon name="terminal" />
         </Button>
       </TooltipTrigger>
       <TooltipContent side="bottom" sideOffset={4}>

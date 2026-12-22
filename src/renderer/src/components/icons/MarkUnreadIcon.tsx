@@ -4,6 +4,7 @@ import type React from 'react'
 export function MarkUnreadIcon({ className }: { className?: string }): React.JSX.Element {
   return (
     <svg
+      data-pixel-icon=""
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
