@@ -1,0 +1,25 @@
+name: Sync Orca
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: sync-orca
+
+jobs:
+  sync:
+    if: github.repository == 'jboesen/orca'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Sync main with stablyai/orca and merge into custom
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          gh api --method POST "$repo/merge-upstream" -f branch=main
+          gh api --method POST "$repo/merges" -f base=custom -f head=main
