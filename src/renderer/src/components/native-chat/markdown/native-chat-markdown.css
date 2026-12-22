@@ -33,6 +33,7 @@
   overflow-wrap: anywhere;
   color: var(--chat-link);
   text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  /* On file-link code chips the underline clears descenders and meets the bottom edge. */
   text-underline-offset: 0.25em;
 }
 
@@ -62,8 +63,21 @@
   color: var(--chat-code-foreground);
 }
 
+/* Dark code colors are translucent. Keep the chat canvas behind them inside a colored bubble. */
+[data-native-chat-user-bubble]
+  .native-chat-markdown
+  :is(table, [data-native-chat-code-block], pre:not([data-native-chat-code-content])) {
+  background-color: var(--chat-canvas);
+  background-image: linear-gradient(var(--chat-code-surface), var(--chat-code-surface));
+}
+
+[data-native-chat-user-bubble] .native-chat-markdown th {
+  background-color: var(--chat-inline-code-surface);
+}
+
 .native-chat-markdown pre code {
-  border: none;
+  box-shadow: none;
+  outline: none;
   border-radius: 0;
   background: transparent;
   padding: 0;

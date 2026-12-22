@@ -51,7 +51,7 @@ function TargetModel({
   request: Request
   finish: () => void
 }) {
-  const entries = useHarnessSwitcherEntries(control, request.agent)
+  const { entries } = useHarnessSwitcherEntries(control, request.agent)
   const entry = (control.entries ?? entries).find((item) => item.agent === request.agent)
   const sent = useRef(false)
   useEffect(() => {

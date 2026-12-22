@@ -17,6 +17,7 @@ export const WORKSPACE_GROUP_BY_ARMS = hostUnionArms<PersistedUIState['groupBy']
 export const WORKSPACE_SORT_BY_ARMS = hostUnionArms<PersistedUIState['sortBy']>({
   name: true,
   smart: true,
+  relevance: true,
   recent: true,
   repo: true,
   manual: true

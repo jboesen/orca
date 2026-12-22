@@ -2,9 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import type { PaletteExtraSource } from '@/components/cmd-j/palette-extra-results'
 import type { AiVaultSearchHit } from '../../../../../shared/ai-vault/search/ai-vault-search-types'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../../shared/execution-host/execution-host'
-import { useAppStore } from '@/store/index'
-import { getIndexedAllWorktrees } from '@/store/slices/worktrees/listing/worktree-catalog-index'
-import { selectWorktreesByRepo } from '@/store/workspaces/catalog/workspace-record-fields'
+import { useAllWorktrees } from '@/store/slices/worktrees/listing/use-worktree-catalog'
 import {
   buildPaletteSessionResults,
   paletteSessionQueryReady,
@@ -31,7 +29,7 @@ export function usePaletteSessionSource({
     hits: NO_HITS
   })
   useEffect(() => {
-    if (!ready) {
+    if (!ready || !window.api?.aiVault?.searchSessions) {
       return
     }
     let cancelled = false
@@ -82,14 +80,14 @@ export function usePaletteSessionSource({
 }
 
 export function usePaletteSessionWorkspaces() {
-  const worktreesByRepo = useAppStore(selectWorktreesByRepo)
+  const worktrees = useAllWorktrees()
   return useMemo<PaletteSessionWorkspace[]>(
     () =>
-      getIndexedAllWorktrees(worktreesByRepo).map((worktree) => ({
+      worktrees.map((worktree) => ({
         id: worktree.id,
         path: worktree.path,
         displayName: worktree.displayName
       })),
-    [worktreesByRepo]
+    [worktrees]
   )
 }

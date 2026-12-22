@@ -9,3 +9,9 @@ svg[data-pixel-icon] rect {
   rx: 0;
   ry: 0;
 }
+
+#orca-pixel-gemini {
+  --gemini-start: #4796e3;
+  --gemini-middle: #9177c7;
+  --gemini-end: #ca6673;
+}

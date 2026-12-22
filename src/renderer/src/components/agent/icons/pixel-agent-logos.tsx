@@ -93,9 +93,9 @@ export function PixelGeminiLogo({
           y2="12"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0" stopColor="#4796E3" />
-          <stop offset="0.5" stopColor="#9177C7" />
-          <stop offset="1" stopColor="#CA6673" />
+          <stop offset="0" stopColor="var(--gemini-start)" />
+          <stop offset="0.5" stopColor="var(--gemini-middle)" />
+          <stop offset="1" stopColor="var(--gemini-end)" />
         </linearGradient>
       </defs>
       <path d={GEMINI_PIXELS} fill={monochrome ? 'currentColor' : 'url(#orca-pixel-gemini)'} />

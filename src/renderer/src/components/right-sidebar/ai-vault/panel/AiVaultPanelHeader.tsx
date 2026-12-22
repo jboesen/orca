@@ -84,7 +84,10 @@ export function AiVaultPanelHeader({
         ref={searchInputRef}
         value={query}
         onValueChange={onQueryChange}
-        placeholder="Search all local sessions"
+        placeholder={t(
+          'auto.components.right.sidebar.AiVaultPanel.searchSessions',
+          'Search sessions'
+        )}
         onKeyDown={onSearchKeyDown}
       />
     )
